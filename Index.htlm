@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج طلب الدفع عند الاستلام</title>
+<meta name="claude:search" content="Mobile-friendly Arabic cash-on-delivery order form with name, phone, province and town fields, quantity stepper, home or office delivery choice, and a live order summary. Looks like a simple e-commerce checkout page with a blue accent.">
+<style>
+  body{margin:0;background:#eef3ff;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:#1b2340;}
+  .wrap{max-width:480px;margin:0 auto;padding:16px;}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px;font-weight:700;}
+  .brand{font-size:20px;color:#1d3fd1;}
+  .card{background:#fff;border:1px solid #dfe6f5;border-radius:14px;padding:18px;margin-bottom:14px;}
+  .product{display:flex;gap:14px;align-items:center;}
+  .pimg{width:64px;height:64px;border-radius:12px;background:#e8eefc;display:grid;place-items:center;font-size:30px;flex:none;}
+  h1{font-size:17px;margin:0 0 4px;}
+  .price{margin:0;font-size:22px;font-weight:800;color:#1d3fd1;}
+  .legend{font-size:17px;margin:0 0 12px;font-weight:800;}
+  label{display:block;font-weight:700;margin-bottom:14px;font-size:15px;}
+  input,select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #cfd8ea;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:inherit;}
+  input:focus,select:focus{outline:2px solid #1d3fd1;border-color:#1d3fd1;}
+  .qty-row{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px;font-weight:700;}
+  .stepper{display:flex;gap:8px;}
+  .stepper button{width:48px;height:48px;border:1px solid #cfd8ea;background:#fff;border-radius:10px;font-size:22px;cursor:pointer;}
+  .stepper input{width:64px;margin:0;text-align:center;font-size:18px;font-weight:700;}
+  .delivery{margin:0 0 16px;}
+  .delivery .legend{margin-bottom:8px;}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt{position:relative;margin:0;border:2px solid #cfd8ea;border-radius:12px;padding:16px 10px;text-align:center;font-weight:700;cursor:pointer;background:#fff;}
+  .opt input{position:absolute;opacity:0;margin:0;width:1px;height:1px;}
+  .opt:has(input:checked){border-color:#1d3fd1;background:#e8eefc;color:#1d3fd1;}
+  .summary{background:#e8eefc;border-radius:12px;padding:16px;margin-bottom:14px;}
+  .summary h3{margin:0 0 12px;font-size:17px;}
+  .row{display:flex;justify-content:space-between;margin:8px 0;font-size:15px;gap:8px;}
+  .total{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #cfd8ea;font-size:18px;font-weight:800;}
+  .total strong{color:#1d3fd1;}
+  .note{font-size:13px;color:#5b6582;margin:10px 0 0;}
+  .err{background:#fdecec;color:#a11d1d;border-radius:10px;padding:10px 12px;font-weight:700;margin:0 0 12px;}
+  .submit{width:100%;padding:16px;border:0;border-radius:12px;background:#1d3fd1;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;}
+  .ok{text-align:center;}
+  .ok h2{margin:0 0 8px;color:#1d3fd1;}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><span class="brand">متجرك</span></header>
+
+  <section class="card product">
+    <div class="pimg">📦</div>
+    <div>
+      <h1>اسم المنتج</h1>
+      <p class="price">2900 دج</p>
+    </div>
+  </section>
+
+  <form id="order" class="card" novalidate>
+    <h2 class="legend">معلومات الطلب</h2>
+    <input type="hidden" name="_subject" value="طلب جديد">
+
+    <label>الاسم الكامل
+      <input id="name" name="name" autocomplete="name" placeholder="يرجى إدخال الاسم واللقب">
+    </label>
+
+    <label>رقم الهاتف
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="يرجى إدخال رقم الهاتف">
+    </label>
+
+    <label>الولاية
+      <select id="wilaya" name="wilaya">
+        <option value="">اختر الولاية</option>
+        <option>أدرار</option><option>الشلف</option><option>الأغواط</option><option>أم البواقي</option>
+        <option>باتنة</option><option>بجاية</option><option>بسكرة</option><option>بشار</option>
+        <option>البليدة</option><option>البويرة</option><option>تمنراست</option><option>تبسة</option>
+        <option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option><option>الجزائر</option>
+        <option>الجلفة</option><option>جيجل</option><option>سطيف</option><option>سعيدة</option>
+        <option>سكيكدة</option><option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
+        <option>قسنطينة</option><option>المدية</option><option>مستغانم</option><option>المسيلة</option>
+        <option>معسكر</option><option>ورقلة</option><option>وهران</option><option>البيض</option>
+        <option>إليزي</option><option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
+        <option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option><option>خنشلة</option>
+        <option>سوق أهراس</option><option>تيبازة</option><option>ميلة</option><option>عين الدفلى</option>
+        <option>النعامة</option><option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
+        <option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option><option>بني عباس</option>
+        <option>عين صالح</option><option>عين قزام</option><option>تقرت</option><option>جانت</option>
+        <option>المغير</option><option>المنيعة</option>
+      </select>
+    </label>
+
+    <label>البلدية
+      <input id="commune" name="commune" placeholder="اسم البلدية">
+    </label>
+
+    <div class="qty-row">
+      <span>الكمية</span>
+      <div class="stepper">
+        <button type="button" id="plus" aria-label="زيادة">+</button>
+        <input id="qty" name="qty" type="number" min="1" max="99" value="1" readonly>
+        <button type="button" id="minus" aria-label="إنقاص">−</button>
+      </div>
+    </div>
+
+    <div class="delivery">
+      <p class="legend">طريقة التوصيل</p>
+      <div class="choices">
+        <label class="opt">
+          <input type="radio" id="del-office" name="delivery" value="office">
+          <span>التوصيل<br>إلى المكتب</span>
+        </label>
+        <label class="opt">
+          <input type="radio" id="del-home" name="delivery" value="home" checked>
+          <span>التوصيل<br>إلى المنزل</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h3>ملخص الطلب</h3>
+      <div class="row"><span>مجموع المنتجات</span><span id="sub">2900 دج</span></div>
+      <div class="row"><span>الكمية</span><span id="sumQty">1</span></div>
+      <div class="row"><span>التوصيل</span><span id="delLabel">إلى المنزل</span></div>
+      <div class="total"><span>المجموع الفرعي</span><strong id="total">2900 دج</strong></div>
+      <p class="note">تكلفة التوصيل غير محسوبة بعد</p>
+    </div>
+
+    <p id="err" class="err" role="alert" hidden></p>
+    <button type="submit" class="submit">تأكيد الطلب</button>
+  </form>
+
+  <section id="ok" class="card ok" hidden>
+    <h2>تم استلام طلبك</h2>
+    <p>شكرا لك، سنتصل بك لتأكيد الطلب.</p>
+  </section>
+</main>
+
+<script>
+  const PRICE = 2900;
+  const ENDPOINT = 'https://formspree.io/f/mbgyqjlr';
+  const $ = id => document.getElementById(id);
+  const money = n => n + ' دج';
+
+  function refresh() {
+    const q = Math.max(1, Math.min(99, parseInt($('qty').value, 10) || 1));
+    $('qty').value = q;
+    const sub = PRICE * q;
+    $('sub').textContent = money(sub);
+    $('sumQty').textContent = q;
+    $('total').textContent = money(sub);
+    const d = document.querySelector('input[name=delivery]:checked');
+    $('delLabel').textContent = d && d.value === 'office' ? 'إلى المكتب' : 'إلى المنزل';
+  }
+
+  $('plus').onclick = () => { $('qty').value = (parseInt($('qty').value, 10) || 1) + 1; refresh(); };
+  $('minus').onclick = () => { $('qty').value = (parseInt($('qty').value, 10) || 1) - 1; refresh(); };
+  $('qty').addEventListener('input', refresh);
+  document.querySelectorAll('input[name=delivery]').forEach(r => r.addEventListener('change', refresh));
+
+  const phoneOk = p => /^0[567]\d{8}$/.test(p.replace(/[\s-]/g, ''));
+
+  $('order').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('name').value.trim();
+    const phone = $('phone').value;
+    const wilaya = $('wilaya').value;
+    const commune = $('commune').value.trim();
+    let msg = '';
+    if (name.length < 3) msg = 'يرجى إدخال الاسم واللقب';
+    else if (!phoneOk(phone)) msg = 'يرجى إدخال رقم هاتف صحيح (10 أرقام)';
+    else if (!wilaya) msg = 'يرجى اختيار الولاية';
+    else if (!commune) msg = 'يرجى إدخال البلدية';
+    if (msg) {
+      $('err').textContent = msg;
+      $('err').hidden = false;
+      return;
+    }
+    $('err').hidden = true;
+    const btn = $('order').querySelector('.submit');
+    btn.disabled = true;
+    fetch(ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData($('order')) })
+      .then(r => {
+        if (!r.ok) throw new Error('send');
+        $('order').reset();
+        refresh();
+        $('order').hidden = true;
+        $('ok').hidden = false;
+      })
+      .catch(() => {
+        $('err').textContent = 'تعذر إرسال الطلب، حاول مرة أخرى';
+        $('err').hidden = false;
+      })
+      .finally(() => { btn.disabled = false; });
+  });
+
+  refresh();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
